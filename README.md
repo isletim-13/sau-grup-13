@@ -1,16 +1,20 @@
-# Isletim Sistemleri Donem Projesi
+# İşletim Sistemleri Dönem Projesi
 
-Uretici-tuketici sistemi, sinirli tampon, kilitlenme tespiti ve performans olcumu.
+Üretici-tüketici sistemi, sınırlı tampon, kilitlenme tespiti ve performans ölçümü.
 
-## Derleme ve calistirma
+## Derleme ve çalıştırma
 
     make
-    ./simulasyon config.txt          # tum loglar
-    ./simulasyon config.txt -q       # kilit satirlari olmadan
-    ./simulasyon deneyler/deney3.txt # deney dosyalari
+    ./simulasyon config.txt             # tüm loglar
+    ./simulasyon config.txt -q          # kilit satırları olmadan
+    ./simulasyon deneyler/deney1.txt -s # sadece özet ve kilitlenme mesajları
 
-## Ekip
+Deney çıktısını dosyaya almak için:
 
-- Ramazan: yapilandirma okuyucu, main, Makefile, entegrasyon, son kontrol
-- Fatih: sinirli tampon, uretici, tuketici, senkronizasyon
-- Yunus: kilitlenme tespiti, loglama, performans olcumleri
+    ./simulasyon deneyler/deney3.txt -q > cikti_deney3.txt
+
+## Dosyalar
+
+- `src/main.c`, `src/config.c`, `src/common/utils.c`: Ramazan
+- `src/buffer.c`, `src/producer.c`, `src/consumer.c`: Fatih
+- `src/log.c`, `src/deadlock.c`, `src/metrics.c`: Yunus
