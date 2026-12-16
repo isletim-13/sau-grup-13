@@ -7,7 +7,7 @@
 #include "config.h"
 #include "common/utils.h"
 
-/* "A".."Z" tek harfini 0..25 indisine çevirir, değilse TAMPON_YOK döner */
+/* "A"-"Z" arası tek harfi 0-25 indeksine çeviriyorum, değilse TAMPON_YOK döndürüyorum */
 static int tampon_indeksi(const char *s)
 {
     if (s[0] >= 'A' && s[0] <= 'Z' && s[1] == '\0')
@@ -15,7 +15,7 @@ static int tampon_indeksi(const char *s)
     return TAMPON_YOK;
 }
 
-/* "P1", "C12" gibi geçerli bir thread adı mı? (ilk harf tür, gerisi rakam) */
+/* "P1", "C12" gibi geçerli bir iş parçacığı adı mı diye kontrol ediyorum (ilk harf tür, gerisi rakam) */
 static int ad_gecerli(const char *s, char tur)
 {
     size_t n = strlen(s);
@@ -27,7 +27,7 @@ static int ad_gecerli(const char *s, char tur)
     return 1;
 }
 
-/* Pozitif tam sayı okur, geçersizse -1 döner */
+/* Pozitif tam sayıyı çeviriyorum, geçersiz bir değerse -1 döndürüyorum */
 static int sayi_oku(const char *s, int *sonuc)
 {
     char *son;
@@ -38,7 +38,7 @@ static int sayi_oku(const char *s, int *sonuc)
     return 0;
 }
 
-/* Adı verilen thread'i bulur, yoksa ekler. Yer kalmadıysa NULL döner. */
+/* İsmi verilen iş parçacığını listede arıyorum, yoksa yeni ekliyorum. Yer kalmadıysa NULL döndürüyorum. */
 static ThreadAyar *thread_bul_veya_ekle(Ayarlar *a, const char *ad)
 {
     for (int i = 0; i < a->thread_sayisi; i++)
@@ -49,14 +49,14 @@ static ThreadAyar *thread_bul_veya_ekle(Ayarlar *a, const char *ad)
         return NULL;
 
     ThreadAyar *t = &a->thread[a->thread_sayisi++];
-    strcpy(t->ad, ad);               /* uzunluk ad_gecerli ile denetlendi */
+    strcpy(t->ad, ad);               /* Uzunluğunu zaten ad_gecerli içinde kontrol ettim */
     t->giris = TAMPON_YOK;
     t->cikis = TAMPON_YOK;
     t->sure_ms = 0;
     return t;
 }
 
-/* Temizlenmiş tek bir satırı yorumlar. Geçersizse -1 döner. */
+/* Temizlenmiş tek bir satırı ayrıştırıyorum. Hatalı bir biçimse -1 döndürüyorum. */
 static int satir_isle(Ayarlar *a, char *s)
 {
     int sayi;
@@ -67,7 +67,7 @@ static int satir_isle(Ayarlar *a, char *s)
         return 0;
     }
 
-    /* A[22] : tampon boyutu */
+    /* A[22] biçimindeyse tampon boyutunu alıyorum */
     if (s[0] >= 'A' && s[0] <= 'Z' && s[1] == '[') {
         size_t n = strlen(s);
         if (s[n - 1] != ']')
@@ -79,7 +79,7 @@ static int satir_isle(Ayarlar *a, char *s)
         return 0;
     }
 
-    /* t:20  veya  P1:2  veya  C1:2 */
+    /* t:20, P1:2 veya C1:2 gibi süre tanımlarını burada okuyorum */
     char *iki_nokta = strchr(s, ':');
     if (iki_nokta != NULL) {
         *iki_nokta = '\0';
@@ -99,7 +99,7 @@ static int satir_isle(Ayarlar *a, char *s)
         return -1;
     }
 
-    /* '>' ile ayrılmış 2 veya 3 parça: P1>A, A>C1, B>C3>A */
+    /* '>' işaretiyle ayrılmış bağlantıları (P1>A, A>C1, B>C3>A gibi) parçalara ayırıyorum */
     char *parca[3];
     int adet = 0;
     char *kalan = s;
@@ -111,7 +111,7 @@ static int satir_isle(Ayarlar *a, char *s)
         kalan = ok + 1;
     }
     if (kalan != NULL)
-        return -1;                      /* 3'ten fazla parça */
+        return -1;                      /* 3'ten fazla parça varsa hatalı sayıyorum */
 
     if (adet == 2 && ad_gecerli(parca[0], 'P') && tampon_indeksi(parca[1]) >= 0) {
         /* üretici */
@@ -139,7 +139,7 @@ static int satir_isle(Ayarlar *a, char *s)
     return -1;
 }
 
-/* Dosya bittikten sonra eksik tanım var mı diye bakar. */
+/* Dosyayı bitirdikten sonra eksik veya hatalı bir ayar kalmış mı diye kontrol ediyorum. */
 static int config_dogrula(const Ayarlar *a)
 {
     if (a->calisma_suresi <= 0) {
@@ -185,9 +185,9 @@ int config_oku(const char *dosya, Ayarlar *ayar)
         no++;
         satir_temizle(satir);
         if (satir[0] == '\0')
-            continue;                    /* boş veya sadece yorum satırı */
+            continue;                    /* Boş ya da sadece yorum olan satırları atlıyorum */
         char kopya[256];
-        strcpy(kopya, satir);            /* satir_isle metni parçalar, hata mesajı için sakla */
+        strcpy(kopya, satir);            /* satir_isle metni parçalayacağı için hata mesajında göstermek üzere orijinalini saklıyorum */
         if (satir_isle(ayar, satir) != 0) {
             fprintf(stderr, "Hata: %s, %d. satır geçersiz: %s\n", dosya, no, kopya);
             sonuc = -1;

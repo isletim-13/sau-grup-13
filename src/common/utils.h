@@ -1,15 +1,15 @@
 /* SORUMLU: Ramazan
- * Her modülün kullandığı küçük yardımcı fonksiyonlar. */
+ * Modüllerin kullandiği küçük yardımcı fonksiyonları burada topladım. */
 #ifndef UTILS_H
 #define UTILS_H
 
-/* Satırdaki "//" yorumunu ve tüm boşlukları (\r dahil) siler. */
+/* Satırdaki "//" yorumunu ve tüm boşlukları siliyoruz */
 void satir_temizle(char *satir);
 
-/* Çağıran iş parçacığını verilen milisaniye kadar uyutur. */
+/* Bu fonksiyonun cagrıldıgı yerde milisaniye süresi kadar bekletiyoruz */
 void bekle_ms(int ms);
 
-/* Programın ilk zaman sorgusundan bu yana geçen süre. Log ve ölçümler kullanır. */
+/* Programın ilk zaman sorgusundan bu yana geçen süre. Log ve ölçümler kullanılır. */
 long      simdi_ms(void);
 long long simdi_us(void);
 
