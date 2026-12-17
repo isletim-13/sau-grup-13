@@ -1,9 +1,6 @@
 /* SORUMLU: Ramazan
- * Akış: config oku -> tamponları kur -> log/ölçüm/izleyici başlat ->
- *       thread'leri başlat -> t saniye bekle -> dur=1 -> join -> özet
- * Kullanım: ./simulasyon [config.txt] [-q | -s]
- *   -q : kilit alma/bırakma satırlarını yazma
- *   -s : kilit ve üretim/tüketim satırlarını yazma (sadece özet ve kilitlenme) */
+- Programı buradan başlatıp yönetiyorum. Ayarları okuduktan sonra thread'leri 
+- çalıştırıp süre bitiminde sonuçları ekrana yazdırıyorum. */
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -35,7 +32,7 @@ int main(int argc, char *argv[])
     log_baslat(seviye);
     config_yazdir(&ayar);
 
-    /* Boyutu verilen her tampon için bir Tampon oluştur */
+    /* Boyutu girilmiş olan her tamponu burada tek tek oluşturuyorum */
     static Tampon tamponlar[MAX_TAMPON];
     for (int i = 0; i < MAX_TAMPON; i++)
         if (ayar.tampon_boyutu[i] > 0 &&
@@ -73,15 +70,15 @@ int main(int argc, char *argv[])
         }
     }
 
-    sleep((unsigned)ayar.calisma_suresi);           /* ana thread sadece bekler */
-    atomic_store(&dur, 1);                          /* herkese "bitir" de */
+    sleep((unsigned)ayar.calisma_suresi);           /* Süre dolana kadar ana thread burada bekliyor */
+    atomic_store(&dur, 1);                         /* Süre bitti, tüm thread'lere artık durun diyorum */
 
     for (int i = 0; i < ayar.thread_sayisi; i++)
         pthread_join(idler[i], NULL);
     dl_izleyiciyi_durdur();
     log_yaz("Simülasyon bitti");
 
-    /* Veri bütünlüğü: üretilen = tüketilen + tamponlarda kalan olmalı */
+    /* Kayıp veri var mı diye bakmak için tamponlarda kalanları topluyorum, işim bitince de tamponları temizliyorum */
     long kalan = 0;
     for (int i = 0; i < MAX_TAMPON; i++)
         if (ayar.tampon_boyutu[i] > 0) {
