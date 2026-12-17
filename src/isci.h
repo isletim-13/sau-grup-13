@@ -1,5 +1,5 @@
 /* SORUMLU: Fatih
- * Uretici ve tuketici thread'lerinin ortak bilgi paketi. */
+ * Üretici ve tüketici threadlerinin ortak bilgi paketi. */
 #ifndef ISCI_H
 #define ISCI_H
 
@@ -8,11 +8,11 @@
 #include "config.h"
 
 typedef struct {
-    int               no;          /* 0..thread_sayisi-1 */
+    int               no;          /* 0  thread_sayisi-1 */
     const ThreadAyar *ayar;
-    Tampon           *tamponlar;   /* MAX_TAMPON elemanli dizi */
+    Tampon           *tamponlar;   /*  elemanlı dizi A=0, B=1 ... */
     int               ters_kilit;  /* Deney 3 modu */
-    atomic_int       *dur;         /* 1 olunca thread donguden cikar */
+    atomic_int       *dur;         /* 1 olunca thread döngüden çıkar */
 } Isci;
 
 void *uretici_calis(void *arg);   /* producer.c */
