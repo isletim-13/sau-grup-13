@@ -1,0 +1,375 @@
+======================================================================
+SAKARYA ÜNİVERSİTESİ - BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ
+2026-2027 GÜZ İŞLETİM SİSTEMLERİ DERSİ PROJESİ - GRUP 13
+ÇALIŞAN UYGULAMANIN ÖRNEK TERMİNAL ÇIKTISI
+======================================================================
+
+----------------------------------------------------------------------
+1) ÖRNEK YAPILANDIRMA ÇIKTISI (Komut: ./simulasyon config.txt)
+   (Üretim, tüketim ve senkronizasyon/kilit loglarının tamamı açıktır)
+----------------------------------------------------------------------
+Çalışma süresi: 20 sn, ters kilit modu: kapalı
+Tampon A: boyut 22
+Tampon B: boyut 12
+P1: giriş=- çıkış=A süre=2 ms
+P2: giriş=- çıkış=A süre=3 ms
+P3: giriş=- çıkış=B süre=2 ms
+C1: giriş=A çıkış=- süre=2 ms
+C2: giriş=B çıkış=- süre=3 ms
+C3: giriş=B çıkış=A süre=2 ms
+[      0 ms] Simülasyon başlıyor (20 sn, 6 thread)
+[     11 ms] P2, A tamponunun kilidini aldı
+[     11 ms] P2, A tamponunun kilidini bıraktı
+[     11 ms] P3, B tamponunun kilidini aldı
+[     11 ms] P2, A tamponuna 1 üretti
+[     11 ms] P3, B tamponunun kilidini bıraktı
+[     12 ms] P3, B tamponuna 2 üretti
+[     12 ms] C1, A tamponunun kilidini aldı
+[     12 ms] C1, A tamponunun kilidini bıraktı
+[     12 ms] C2, B tamponunun kilidini aldı
+[     12 ms] C2, B tamponunun kilidini bıraktı
+[     12 ms] C2, B tamponundan 2 tüketti
+[     12 ms] C1, A tamponundan 1 tüketti
+[     12 ms] P1, A tamponunun kilidini aldı
+[     12 ms] P1, A tamponunun kilidini bıraktı
+[     12 ms] P1, A tamponuna 3 üretti
+[     28 ms] P1, A tamponunun kilidini aldı
+[     28 ms] P1, A tamponunun kilidini bıraktı
+[     28 ms] P1, A tamponuna 4 üretti
+[     28 ms] P3, B tamponunun kilidini aldı
+[     28 ms] P3, B tamponunun kilidini bıraktı
+[     28 ms] C1, A tamponunun kilidini aldı
+[     28 ms] C1, A tamponunun kilidini bıraktı
+[     28 ms] C1, A tamponundan 3 tüketti
+[     28 ms] C3, B tamponunun kilidini aldı
+[     28 ms] C3, B tamponunun kilidini bıraktı
+[     28 ms] C3, B tamponundan 5 tüketti
+[     28 ms] P3, B tamponuna 5 üretti
+[     28 ms] P2, A tamponunun kilidini aldı
+[     28 ms] P2, A tamponunun kilidini bıraktı
+[     28 ms] P2, A tamponuna 6 üretti
+[     44 ms] P1, A tamponunun kilidini aldı
+[     44 ms] P1, A tamponunun kilidini bıraktı
+[     44 ms] P1, A tamponuna 7 üretti
+[     44 ms] P3, B tamponunun kilidini aldı
+[     44 ms] P3, B tamponunun kilidini bıraktı
+[     44 ms] P3, B tamponuna 8 üretti
+[     44 ms] C3, A tamponunun kilidini aldı
+[     44 ms] C3, A tamponunun kilidini bıraktı
+[     44 ms] C3, A tamponuna 5 üretti
+[     44 ms] C2, B tamponunun kilidini aldı
+[     44 ms] C2, B tamponunun kilidini bıraktı
+[     44 ms] C2, B tamponundan 8 tüketti
+[     44 ms] C1, A tamponunun kilidini aldı
+[     44 ms] C1, A tamponunun kilidini bıraktı
+[     44 ms] C1, A tamponundan 4 tüketti
+... [20 saniyelik çalışmada toplam 15348 satır log üretilmiştir; ara satırlar kısaltılmıştır] ...
+[  20001 ms] P3, B tamponuna 2178 üretti
+[  20001 ms] C2, B tamponunun kilidini aldı
+[  20001 ms] C2, B tamponunun kilidini bıraktı
+[  20001 ms] C2, B tamponundan 2178 tüketti
+[  20017 ms] C1, A tamponunun kilidini aldı
+[  20017 ms] C1, A tamponunun kilidini bıraktı
+[  20017 ms] P3, B tamponunun kilidini aldı
+[  20017 ms] P3, B tamponunun kilidini bıraktı
+[  20017 ms] P1, A tamponunun kilidini aldı
+[  20017 ms] C3, B tamponunun kilidini aldı
+[  20017 ms] C3, B tamponunun kilidini bıraktı
+[  20017 ms] C3, B tamponundan 2179 tüketti
+[  20017 ms] P1, A tamponunun kilidini bıraktı
+[  20017 ms] P3, B tamponuna 2179 üretti
+[  20017 ms] P1, A tamponuna 2175 üretti
+[  20017 ms] C1, A tamponundan 2139 tüketti
+[  20143 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 22
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 20 sn (gerçek: 20.14 sn)
+Toplam üretilen        : 2563
+Toplam tüketilen       : 2541
+Verim (throughput)     : 126.1 öğe/sn
+Ortalama bekleme süresi: 4.495 ms (10210 kilit/semafor edinimi)
+Kilitlenme tespiti     : 0 (dakikada 0.00)
+CPU kullanımı          : %1.2 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1              453          0      12891.4         438       14.229
+P2              453          0      12906.2         440       14.230
+P3             1272          0          0.0           0        0.000
+C1                0       1269          9.0           1        0.004
+C2                0        886       6137.5         404        3.479
+C3              385        386      13919.1         678        9.023
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 0
+Aynı anda en çok bloke thread      : 0 (eşik: 300 ms)
+En çok çekişilen kaynak            : yok (uzun süre bekleyen olmadı)
+
+----------------------------------------------------------------------
+2) DENEY 1: DÜŞÜK YÜK (Komut: ./simulasyon deneyler/deney1.txt -s)
+----------------------------------------------------------------------
+Çalışma süresi: 60 sn, ters kilit modu: kapalı
+Tampon A: boyut 6
+P1: giriş=- çıkış=A süre=10 ms
+P2: giriş=- çıkış=A süre=10 ms
+C1: giriş=A çıkış=- süre=10 ms
+C2: giriş=A çıkış=- süre=10 ms
+[      0 ms] Simülasyon başlıyor (60 sn, 4 thread)
+[  60135 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 4
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 60 sn (gerçek: 60.14 sn)
+Toplam üretilen        : 7605
+Toplam tüketilen       : 7601
+Verim (throughput)     : 126.4 öğe/sn
+Ortalama bekleme süresi: 0.007 ms (30412 kilit/semafor edinimi)
+Kilitlenme tespiti     : 0 (dakikada 0.00)
+CPU kullanımı          : %0.5 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1             3803          0          0.0           0        0.000
+P2             3802          0          0.0           0        0.000
+C1                0       3802          8.8           1        0.012
+C2                0       3799         23.7           1        0.014
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 0
+Aynı anda en çok bloke thread      : 0 (eşik: 300 ms)
+En çok çekişilen kaynak            : yok (uzun süre bekleyen olmadı)
+
+----------------------------------------------------------------------
+3) DENEY 2: YÜKSEK YÜK (Komut: ./simulasyon deneyler/deney2.txt -s)
+----------------------------------------------------------------------
+Çalışma süresi: 60 sn, ters kilit modu: kapalı
+Tampon A: boyut 20
+P1: giriş=- çıkış=A süre=10 ms
+P2: giriş=- çıkış=A süre=10 ms
+P3: giriş=- çıkış=A süre=10 ms
+P4: giriş=- çıkış=A süre=10 ms
+P5: giriş=- çıkış=A süre=10 ms
+P6: giriş=- çıkış=A süre=10 ms
+P7: giriş=- çıkış=A süre=10 ms
+P8: giriş=- çıkış=A süre=10 ms
+P9: giriş=- çıkış=A süre=10 ms
+P10: giriş=- çıkış=A süre=10 ms
+C1: giriş=A çıkış=- süre=10 ms
+C2: giriş=A çıkış=- süre=10 ms
+C3: giriş=A çıkış=- süre=10 ms
+C4: giriş=A çıkış=- süre=10 ms
+C5: giriş=A çıkış=- süre=10 ms
+C6: giriş=A çıkış=- süre=10 ms
+C7: giriş=A çıkış=- süre=10 ms
+C8: giriş=A çıkış=- süre=10 ms
+C9: giriş=A çıkış=- süre=10 ms
+C10: giriş=A çıkış=- süre=10 ms
+[      0 ms] Simülasyon başlıyor (60 sn, 20 thread)
+[  60117 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 9
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 60 sn (gerçek: 60.12 sn)
+Toplam üretilen        : 38011
+Toplam tüketilen       : 38002
+Verim (throughput)     : 632.1 öğe/sn
+Ortalama bekleme süresi: 0.009 ms (152030 kilit/semafor edinimi)
+Kilitlenme tespiti     : 0 (dakikada 0.00)
+CPU kullanımı          : %2.4 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1             3801          0          0.0           0        0.001
+P2             3801          0          0.0           0        0.001
+P3             3800          0          0.0           0        0.001
+P4             3801          0          0.0           0        0.001
+P5             3801          0          0.0           0        0.001
+P6             3801          0          0.0           0        0.001
+P7             3800          0          0.0           0        0.001
+P8             3802          0          0.0           0        0.001
+P9             3802          0          0.0           0        0.001
+P10            3802          0          0.0           0        0.001
+C1                0       3800         19.2           1        0.017
+C2                0       3801         18.9           1        0.018
+C3                0       3801         34.1           2        0.019
+C4                0       3799         18.6           1        0.017
+C5                0       3800         18.5           1        0.018
+C6                0       3800         18.4           1        0.017
+C7                0       3800         18.3           1        0.017
+C8                0       3800         18.2           1        0.015
+C9                0       3800         18.1           1        0.015
+C10               0       3801         18.0           1        0.015
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 0
+Aynı anda en çok bloke thread      : 0 (eşik: 300 ms)
+En çok çekişilen kaynak            : yok (uzun süre bekleyen olmadı)
+
+----------------------------------------------------------------------
+4) DENEY 3: YAPAY KİLİTLENME (Komut: ./simulasyon deneyler/deney3.txt -q)
+----------------------------------------------------------------------
+Çalışma süresi: 60 sn, ters kilit modu: açık
+Tampon A: boyut 5
+Tampon B: boyut 5
+P1: giriş=- çıkış=A süre=10 ms
+P2: giriş=- çıkış=A süre=10 ms
+P3: giriş=- çıkış=B süre=10 ms
+P4: giriş=- çıkış=B süre=10 ms
+C1: giriş=A çıkış=B süre=10 ms
+C2: giriş=A çıkış=B süre=10 ms
+C3: giriş=B çıkış=A süre=10 ms
+C4: giriş=B çıkış=A süre=10 ms
+C5: giriş=A çıkış=- süre=10 ms
+[      0 ms] Simülasyon başlıyor (60 sn, 9 thread)
+[     21 ms] P4, B tamponuna 2 üretti
+[     21 ms] P2, A tamponuna 1 üretti
+[     21 ms] C2, A tamponundan 1 tüketti
+[     21 ms] P3, B tamponuna 4 üretti
+[     21 ms] C3, B tamponundan 2 tüketti
+[     21 ms] P1, A tamponuna 3 üretti
+[    555 ms] KİLİTLENME TESPİT EDİLDİ: C2 → C3 → C2
+[    555 ms]   C2 bekliyor: B tamponunun kilidi; elinde: A kilidi
+[    555 ms]   C3 bekliyor: A tamponunun kilidi; elinde: B kilidi
+[    555 ms]   Bloke thread sayısı: 9 (P1, P2, P3, P4, C1, C2, C3, C4, C5)
+[    555 ms]   Kaynak çekişmesi: A tamponunun kilidi için 3 thread bekliyor
+[    555 ms]   Kaynak çekişmesi: B tamponunun kilidi için 3 thread bekliyor
+[  60099 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 2
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 60 sn (gerçek: 60.10 sn)
+Toplam üretilen        : 4
+Toplam tüketilen       : 2
+Verim (throughput)     : 0.0 öğe/sn
+Ortalama bekleme süresi: 18615.942 ms (29 kilit/semafor edinimi)
+Kilitlenme tespiti     : 1 (dakikada 1.00)
+CPU kullanımı          : %0.2 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1                1          0      59969.7           1    14992.419
+P2                1          0      59969.5           1    19989.827
+P3                1          0      59969.6           1    14992.405
+P4                1          0      59969.5           1    19989.825
+C1                0          0      60003.1           2    20001.039
+C2                0          1      59987.9           2    14996.983
+C3                0          1      59987.8           2    14996.951
+C4                0          0      60002.6           2    20000.881
+C5                0          0      60002.6           1    60002.569
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 1
+Aynı anda en çok bloke thread      : 9 (eşik: 300 ms)
+En çok çekişilen kaynak            : A tamponunun kilidi (3 thread bekledi)
+
+----------------------------------------------------------------------
+5) DENEY 4: DARBOĞAZ (Komut: ./simulasyon deneyler/deney4.txt -s)
+----------------------------------------------------------------------
+Çalışma süresi: 60 sn, ters kilit modu: kapalı
+Tampon A: boyut 5
+P1: giriş=- çıkış=A süre=50 ms
+P2: giriş=- çıkış=A süre=50 ms
+P3: giriş=- çıkış=A süre=50 ms
+P4: giriş=- çıkış=A süre=50 ms
+C1: giriş=A çıkış=- süre=10 ms
+C2: giriş=A çıkış=- süre=10 ms
+C3: giriş=A çıkış=- süre=10 ms
+C4: giriş=A çıkış=- süre=10 ms
+C5: giriş=A çıkış=- süre=10 ms
+C6: giriş=A çıkış=- süre=10 ms
+C7: giriş=A çıkış=- süre=10 ms
+C8: giriş=A çıkış=- süre=10 ms
+C9: giriş=A çıkış=- süre=10 ms
+C10: giriş=A çıkış=- süre=10 ms
+[      0 ms] Simülasyon başlıyor (60 sn, 14 thread)
+[  60085 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 4
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 60 sn (gerçek: 60.09 sn)
+Toplam üretilen        : 3828
+Toplam tüketilen       : 3824
+Verim (throughput)     : 63.6 öğe/sn
+Ortalama bekleme süresi: 35.255 ms (15311 kilit/semafor edinimi)
+Kilitlenme tespiti     : 0 (dakikada 0.00)
+CPU kullanımı          : %0.5 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1              957          0          0.0           0        0.000
+P2              957          0          0.0           0        0.000
+P3              957          0          0.0           0        0.000
+P4              957          0          0.0           0        0.000
+C1                0        272      55690.5         273      102.185
+C2                0        459      52754.3         460       57.404
+C3                0        468      52644.5         468       56.184
+C4                0        504      52072.4         504       51.659
+C5                0        505      51967.0         506       51.402
+C6                0        397      53721.5         397       67.659
+C7                0        269      55785.0         270      103.497
+C8                0        352      54478.4         353       77.274
+C9                0        257      55979.0         258      108.697
+C10               0        341      54700.8         341       80.207
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 0
+Aynı anda en çok bloke thread      : 6 (eşik: 300 ms)
+En çok çekişilen kaynak            : A tamponunda veri (tampon boş) (6 thread bekledi)
+
+----------------------------------------------------------------------
+6) DENEY 5: DÖNGÜSEL BAĞIMLILIK (Komut: ./simulasyon deneyler/deney5.txt -s)
+----------------------------------------------------------------------
+Çalışma süresi: 60 sn, ters kilit modu: kapalı
+Tampon A: boyut 5
+Tampon B: boyut 5
+P1: giriş=- çıkış=A süre=100 ms
+P2: giriş=- çıkış=A süre=100 ms
+C1: giriş=A çıkış=B süre=10 ms
+C2: giriş=A çıkış=B süre=10 ms
+C3: giriş=B çıkış=A süre=10 ms
+C4: giriş=B çıkış=A süre=10 ms
+C5: giriş=B çıkış=A süre=10 ms
+C6: giriş=B çıkış=A süre=10 ms
+C7: giriş=B çıkış=A süre=10 ms
+C8: giriş=B çıkış=A süre=10 ms
+C9: giriş=A çıkış=- süre=10 ms
+C10: giriş=A çıkış=- süre=10 ms
+[      0 ms] Simülasyon başlıyor (60 sn, 12 thread)
+[  60181 ms] Simülasyon bitti
+
+Tamponlarda kalan öğe: 1
+
+================ PERFORMANS RAPORU ================
+Planlanan süre         : 60 sn (gerçek: 60.18 sn)
+Toplam üretilen        : 3295
+Toplam tüketilen       : 3294
+Verim (throughput)     : 54.7 öğe/sn
+Ortalama bekleme süresi: 41.582 ms (13189 kilit/semafor edinimi)
+Kilitlenme tespiti     : 0 (dakikada 0.00)
+CPU kullanımı          : %0.2 (tek çekirdek = %100)
+
+Thread     Uretilen  Tuketilen    Bloke(ms)  Bloke olay  Ort.bkl(ms)
+P1              548          0          0.0           0        0.001
+P2              547          0          0.0           0        0.000
+C1              547        547      51415.9         548       23.488
+C2              553        553      51364.8         554       23.210
+C3              158        158      57568.7         159       90.946
+C4              170        170      57348.2         171       84.212
+C5              213        213      56681.1         214       66.449
+C6              189        189      57034.5         190       75.343
+C7              190        190      57020.0         191       74.928
+C8              180        180      57205.2         181       79.341
+C9                0        543      51422.9         543       47.351
+C10               0        551      51365.6         552       46.569
+===================================================
+
+--- KİLİTLENME / ÇEKİŞME ÖZETİ ---
+Kilitlenme tespit sayısı           : 0
+Aynı anda en çok bloke thread      : 8 (eşik: 300 ms)
+En çok çekişilen kaynak            : B tamponunda veri (tampon boş) (6 thread bekledi)
